@@ -16,7 +16,7 @@ async function subscriptionRoutes(fastify: FastifyInstance) {
     });
 
     fastify.get('/export', { preHandler: [authenticate] }, async (request, reply) => {
-        return subscriptionController.exportSubscriptionsCsv(request, reply);
+        return subscriptionController.exportSubscriptions(request, reply);
     });
 
     fastify.get('/revenue-summary', { preHandler: [authenticate] }, async (request, reply) => {
@@ -27,7 +27,7 @@ async function subscriptionRoutes(fastify: FastifyInstance) {
         return subscriptionController.getSubscriptionByUserId(request, reply);
     });
 
-    
+
 
     fastify.get('/:id', { preHandler: [authenticate] }, async (request, reply) => {
         return subscriptionController.getSubscriptionById(request, reply);

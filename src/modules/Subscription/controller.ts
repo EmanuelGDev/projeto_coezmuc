@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { SubscriptionService, type SubscriptionData } from "./service.js";
-import { toCsv } from "./utils.js";
+import { toXlsx } from "./utils.js";
 
 class SubscriptionController {
   private service: SubscriptionService;
@@ -93,21 +93,25 @@ class SubscriptionController {
       return this.handleError(err, reply);
     }
   }
-  async exportSubscriptionsCsv(request: FastifyRequest, reply: FastifyReply) {
-    try {
-      const subscriptions = await this.service.getSubscriptionsForExport();
-      const csv = toCsv(subscriptions);
-      const filename = `inscricoes-${new Date().toISOString().slice(0, 10)}.csv`;
 
-      return reply
-        .header("Content-Type", "text/csv; charset=utf-8")
-        .header("Content-Disposition", `attachment; filename="${filename}"`)
-        .code(200)
-        .send(csv);
-    } catch (err) {
-      return this.handleError(err, reply);
-    }
+  async exportSubscriptions(request: FastifyRequest, reply: FastifyReply) {
+  try {
+    const subscriptions = await this.service.getSubscriptionsForExport();
+    const buffer = await toXlsx(subscriptions, "Inscrições");
+    const filename = `inscricoes-${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+    return reply
+      .header(
+        "Content-Type",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+      )
+      .header("Content-Disposition", `attachment; filename="${filename}"`)
+      .code(200)
+      .send(buffer);
+  } catch (err) {
+    return this.handleError(err, reply);
   }
+}
 }
 
 export { SubscriptionController };

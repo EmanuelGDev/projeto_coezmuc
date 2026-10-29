@@ -31,11 +31,13 @@
     "@json2csv/plainjs": "^7.0.8",
     "bcrypt": "^6.0.0",
     "dotenv": "^17.3.1",
+    "exceljs": "^4.4.0",
     "fastify": "^5.7.4",
     "jsonwebtoken": "^9.0.3",
     "mongodb": "^7.1.0",
     "mongoose": "^9.2.1",
     "nodemailer": "^8.0.10",
-    "tsx": "^4.21.0"
+    "tsx": "^4.21.0",
+    "xlsx": "^0.18.5"
   }
 }
