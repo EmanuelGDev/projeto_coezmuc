@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+﻿import mongoose from "mongoose";
 
 const User = new mongoose.Schema({
   username: { type: String, required: true, },
@@ -76,8 +76,21 @@ const passwordResetTokenSchema = new mongoose.Schema({
 
 passwordResetTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
+const shirtOrderSchema = new mongoose.Schema({
+  userId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+  name: { type: String, required: true, trim: true },
+  phone: { type: String, required: true, trim: true },
+  size: { type: String, required: true, enum: ['P', 'M', 'G', 'GG', 'EGG', 'Baby Look P', 'Baby Look M', 'Baby Look G', 'Baby Look GG'] },
+  gola: { type: String, required: true, enum: ['Gola normal', 'Gola V'] },
+  orderDate: { type: Date, default: Date.now },
+});
+
 export const UserModel = mongoose.model('User', User);
 export const SubscriptionModel = mongoose.model('Subscription', subscription);
 export const RevenueModel = mongoose.model('Revenue', Revenue);
 export const ExpenseModel = mongoose.model('Expense', Expense);
 export const PasswordResetTokenModel = mongoose.model('PasswordResetToken', passwordResetTokenSchema);
+export const ShirtOrderModel = mongoose.model('ShirtOrder', shirtOrderSchema);
+
+
+
