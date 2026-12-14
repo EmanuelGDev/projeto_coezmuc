@@ -111,6 +111,21 @@ class ShirtService {
         return ShirtOrderModel.findByIdAndUpdate(id, update, { new: true, runValidators: true });
     }
 
+
+    async getShirtsForExport(request: FastifyRequest) {
+        const user = this.getUser(request);
+        if (!user.isAdmin) throw new Error("You are not allowed to export shirt orders");
+
+        const orders = await ShirtOrderModel.find().sort({ orderDate: -1 }).lean();
+        return orders.map((order) => ({
+            Nome: order.name,
+            Telefone: order.phone,
+            Tamanho: order.size,
+            Gola: order.gola,
+            Data: order.orderDate,
+        }));
+    }
+
     async getShirts(request: FastifyRequest) {
         const user = this.getUser(request);
         const filter = user.isAdmin ? {} : { userId: user.userId };
@@ -119,3 +134,5 @@ class ShirtService {
 }
 
 export default ShirtService;
+
+

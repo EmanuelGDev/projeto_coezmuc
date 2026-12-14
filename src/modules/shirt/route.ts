@@ -14,9 +14,13 @@ async function shirtRoutes(fastify: FastifyInstance) {
     fastify.put('/update/:id', { preHandler: [authenticate] }, async (request, reply) => {
         return shirtController.updateShirt(request, reply);
     });
+    fastify.get('/export', { preHandler: [authenticate] }, async (request, reply) => {
+        return shirtController.exportShirts(request, reply);
+    });
     fastify.get('/', { preHandler: [authenticate] }, async (request, reply) => {
         return shirtController.getShirts(request, reply);
     });
 }
 
 export { shirtRoutes };
+

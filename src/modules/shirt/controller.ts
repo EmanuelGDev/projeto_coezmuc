@@ -1,5 +1,6 @@
 ﻿import type { FastifyReply, FastifyRequest } from "fastify";
 import ShirtService, { type ShirtData } from "./service.js";
+import { toXlsx } from "../Subscription/utils.js";
 
 class ShirtController {
     private service: ShirtService;
@@ -50,6 +51,23 @@ class ShirtController {
         }
     }
 
+
+    async exportShirts(request: FastifyRequest, reply: FastifyReply) {
+        try {
+            const orders = await this.service.getShirtsForExport(request);
+            const buffer = await toXlsx(orders, "Pedidos de camisas");
+            const filename = `pedidos-camisas-${new Date().toISOString().slice(0, 10)}.xlsx`;
+
+            return reply
+                .header("Content-Type", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
+                .header("Content-Disposition", `attachment; filename="${filename}"`)
+                .code(200)
+                .send(buffer);
+        } catch (error) {
+            return this.handleError(error, reply);
+        }
+    }
+
     async getShirts(request: FastifyRequest, reply: FastifyReply) {
         try {
             const shirts = await this.service.getShirts(request);
@@ -61,3 +79,4 @@ class ShirtController {
 }
 
 export default ShirtController;
+
